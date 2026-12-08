@@ -1,65 +1,148 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ec">
-  <meta name="description" content="Um convite especial de Yasmin e Samuel.">
-  <title>Yasmin & Samuel | Nosso casamento</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <style>
-    :root { --ivory:#f7f3ec; --wine:#711f32; --ink:#655747; }
-    * { box-sizing: border-box; }
-    body {
-      margin:0; min-height:100svh; display:grid; place-items:center;
-      padding:24px 14px; color:var(--ink); text-align:center;
-      background: radial-gradient(ellipse at center, #fffdf9 0%, #f4eee4 78%, #eee5d8 100%);
-      font-family:'Cormorant Garamond', Georgia, serif;
-    }
-    .page { width:min(100%, 470px); display:flex; flex-direction:column; align-items:center; gap:12px; }
-    .eyebrow { margin:0; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#897a67; }
-    h1 { margin:0; color:var(--wine); font-family:'Great Vibes', cursive; font-size:clamp(42px, 11vw, 58px); font-weight:400; }
-    .hint { margin:0; font-size:17px; letter-spacing:.06em; color:#806e5b; }
-    .stage { width:100%; position:relative; perspective:1400px; isolation:isolate; }
-    .art { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
-    .closed, .opened { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-    .opened { opacity:0; transform:translateY(22px) scale(.96); transition:opacity 1.1s ease .65s, transform 1.25s cubic-bezier(.2,.75,.2,1) .55s; z-index:1; }
-    .closed { position:relative; z-index:2; transform-origin:50% 36%; backface-visibility:hidden; transition:transform 1.25s cubic-bezier(.65,0,.25,1), opacity .8s ease .65s; cursor:pointer; }
-    .stage.is-open .closed { transform:rotateX(68deg) translateY(-35px) scale(.92); opacity:0; pointer-events:none; }
-    .stage.is-open .opened { opacity:1; transform:translateY(0) scale(1); }
-    .tap { position:absolute; z-index:3; left:50%; bottom:5%; transform:translateX(-50%); border:1px solid rgba(113,31,50,.35); border-radius:999px; padding:11px 20px; background:rgba(255,252,247,.92); color:var(--wine); font:500 12px 'Cormorant Garamond',serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; box-shadow:0 5px 20px #6c4a3217; transition:opacity .35s ease; white-space:nowrap; }
-    .stage.is-open .tap { opacity:0; pointer-events:none; }
-    .reopen { display:none; border:1px solid #b9a995; background:transparent; color:#786550; border-radius:999px; padding:10px 18px; font:500 15px 'Cormorant Garamond',serif; cursor:pointer; }
-    .stage.is-open + .reopen { display:inline-block; }
-    .footer { font-size:13px; letter-spacing:.12em; color:#9a8b78; }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee9e1">
+<meta name="description" content="Yasmin & Samuel — 20 de dezembro de 2028">
+<title>Yasmin & Samuel | 20.12.2028</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eee9e1;--paper2:#e4ddd2;--ink:#171715;--wine:#711f32;--muted:#777067;--line:#c9c0b4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;font-weight:300}
+button,a{font:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.opening{min-height:100svh;display:grid;place-items:center;padding:36px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#f8f5ef 0%,#eee9e1 58%,#ddd4c8 100%)}
+.opening:before,.opening:after{content:"";position:absolute;width:min(72vw,560px);height:min(72vw,560px);border:1px solid #b9aa98;opacity:.34;border-radius:50%;pointer-events:none}
+.opening:after{width:min(62vw,480px);height:min(62vw,480px)}
+.opening-inner{width:min(100%,470px);text-align:center;position:relative;z-index:1}
+.opening-kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#776a5b;margin:0 0 22px}
+.envelope-wrap{width:min(100%,390px);margin:auto;filter:drop-shadow(0 22px 25px #57442b20);animation:arrive 1.1s both}
+.envelope{display:block;width:100%;height:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
+.opening-names{font:400 clamp(40px,10vw,58px)/.9 "Cormorant Garamond",serif;color:var(--wine);margin:22px 0 9px}
+.opening-date{font-size:10px;letter-spacing:.25em;color:#786c5e}
+.open-btn{margin-top:27px;border:1px solid #8d6b70;background:transparent;color:var(--wine);padding:13px 26px;border-radius:99px;letter-spacing:.2em;text-transform:uppercase;font-size:10px;cursor:pointer;transition:.25s}
+.open-btn:hover{background:var(--wine);color:#fff}
+.opening.hide{animation:fadeAway .85s forwards;pointer-events:none}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeAway{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
+.site{display:none;opacity:0}
+.site.visible{display:block;animation:siteIn 1.1s .15s forwards}
+@keyframes siteIn{to{opacity:1}}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.nav-mark{font:500 22px "Cormorant Garamond",serif;color:var(--wine);letter-spacing:.06em}
+.nav a{color:inherit;text-decoration:none}
+.hero{min-height:88svh;display:grid;grid-template-columns:1.05fr .95fr;background:#171715;color:#f2eee8}
+.hero-copy{padding:clamp(50px,9vw,130px) clamp(26px,8vw,120px);display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#c4b8aa}
+.hero h1{font:300 clamp(68px,12vw,170px)/.76 "Cormorant Garamond",serif;letter-spacing:-.045em;margin:35px 0 28px}
+.hero h1 span{display:block}
+.hero-date{font:400 clamp(18px,2vw,25px) "Cormorant Garamond",serif;letter-spacing:.12em}
+.hero-note{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#b6aaa0;margin-top:42px}
+.photo-placeholder{min-height:500px;background:linear-gradient(145deg,#514c45,#242321 58%,#71685d);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo-placeholder:before{content:"";position:absolute;inset:18px;border:1px solid #ffffff55}
+.photo-placeholder span{font:300 14px "Cormorant Garamond",serif;letter-spacing:.2em;color:#f2eee8a8;text-transform:uppercase}
+.intro{padding:clamp(75px,12vw,150px) 24px;text-align:center;max-width:900px;margin:auto}
+.intro h2{font:400 clamp(38px,6vw,76px)/.98 "Cormorant Garamond",serif;margin:22px auto;max-width:720px}
+.intro p{max-width:490px;margin:20px auto 0;color:#625d55;font-size:13px;line-height:1.9}
+.section-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--wine)}
+.story{display:grid;grid-template-columns:1fr 1fr;background:var(--paper2)}
+.story-image{min-height:560px;background:linear-gradient(145deg,#a69b8c,#5e574e 60%,#2b2926);display:grid;place-items:center;position:relative}
+.story-image:after{content:"";position:absolute;inset:22px;border:1px solid #ffffff66}
+.story-image span{font:300 13px "Cormorant Garamond",serif;letter-spacing:.18em;color:#fff;text-transform:uppercase}
+.story-copy{padding:clamp(45px,8vw,110px);display:flex;flex-direction:column;justify-content:center}
+.story-copy h2,.section-heading{font:400 clamp(44px,6vw,78px)/.9 "Cormorant Garamond",serif;margin:22px 0}
+.story-copy p{font-size:13px;line-height:1.9;color:#625d55;max-width:430px}
+.details{padding:clamp(75px,11vw,130px) 24px;text-align:center}
+.details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);max-width:1100px;margin:55px auto 0;border:1px solid var(--line)}
+.detail{background:var(--paper);padding:45px 24px;min-height:230px}
+.detail .number{font:300 38px "Cormorant Garamond",serif;color:var(--wine)}
+.detail h3{font:500 23px "Cormorant Garamond",serif;margin:12px 0}
+.detail p{font-size:11px;line-height:1.8;color:#6d665d}
+.schedule{background:var(--ink);color:var(--paper);padding:clamp(75px,11vw,130px) clamp(24px,8vw,110px);display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw}
+.schedule .section-label{color:#c9aab0}
+.schedule .section-heading{margin-top:18px}
+.timeline{padding-top:15px}
+.event{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid #ffffff40}
+.event time{font:400 20px "Cormorant Garamond",serif;color:#d8c9bc}
+.event strong{font:400 21px "Cormorant Garamond",serif}
+.event p{font-size:10px;color:#bdb5ab;line-height:1.7;margin:5px 0 0}
+.dress{padding:clamp(75px,11vw,130px) 24px;text-align:center;background:var(--paper2)}
+.dress p{max-width:520px;margin:18px auto;color:#625d55;font-size:13px;line-height:1.9}
+.gifts{padding:clamp(75px,11vw,130px) 24px;text-align:center}
+.gifts p{max-width:520px;margin:18px auto;color:#625d55;font-size:13px;line-height:1.9}
+.rsvp{background:var(--wine);color:#f5eee7;text-align:center;padding:clamp(75px,11vw,120px) 24px}
+.rsvp .section-label{color:#e5c9c9}
+.rsvp h2{font:400 clamp(45px,7vw,82px)/.9 "Cormorant Garamond",serif;margin:24px 0}
+.rsvp p{font-size:12px;line-height:1.8;color:#e6d7d1}
+.rsvp-note{display:inline-block;margin-top:20px;border:1px solid #e9d7d1a0;padding:12px 22px;border-radius:99px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+footer{background:#171715;color:#f0eae2;padding:45px 24px;text-align:center}
+footer .monogram{font:400 38px "Cormorant Garamond",serif;color:#d7b9bd}
+footer p{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#b9afa5}
+@media(max-width:720px){
+ .hero{grid-template-columns:1fr;min-height:auto}
+ .hero-copy{min-height:68svh;padding:75px 28px}
+ .photo-placeholder{min-height:68svh}
+ .story{grid-template-columns:1fr}
+ .story-image{min-height:65svh}
+ .details-grid{grid-template-columns:1fr}
+ .detail{min-height:0}
+ .schedule{grid-template-columns:1fr;gap:20px}
+ .nav{padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <p class="eyebrow">Você recebeu um convite especial</p>
-    <h1>Yasmin &amp; Samuel</h1>
-    <p class="hint">Toque no envelope para abrir</p>
-
-    <div class="stage" id="stage" aria-label="Convite de casamento interativo">
-      <img class="art closed" src="assets/envelope-fechado.png" alt="Envelope marfim com relevo floral e lacre vinho com monograma YS" id="closedImage">
-      <img class="art opened" src="assets/convite-aberto.png" alt="Convite de casamento de Yasmin e Samuel, em 20 de dezembro de 2028">
-      <button class="tap" id="openButton" type="button">Abrir convite</button>
-    </div>
-    <button class="reopen" id="reopenButton" type="button">Voltar ao envelope</button>
-    <p class="footer">20 DE DEZEMBRO DE 2028</p>
-  </main>
-  <script>
-    const stage = document.getElementById('stage');
-    const openButton = document.getElementById('openButton');
-    const reopenButton = document.getElementById('reopenButton');
-    function openInvite() { stage.classList.add('is-open'); }
-    function closeInvite() { stage.classList.remove('is-open'); }
-    openButton.addEventListener('click', openInvite);
-    document.getElementById('closedImage').addEventListener('click', openInvite);
-    reopenButton.addEventListener('click', closeInvite);
-  </script>
+<section class="opening" id="opening">
+ <div class="opening-inner">
+  <p class="opening-kicker">Um convite especial</p>
+  <div class="envelope-wrap"><img class="envelope" src="assets/envelope-fechado.png" alt="Envelope marfim com relevo floral e lacre vinho YS"></div>
+  <h1 class="opening-names">Yasmin <span style="font-size:.65em">&</span> Samuel</h1>
+  <p class="opening-date">20 DE DEZEMBRO DE 2028</p>
+  <button class="open-btn" id="openBtn">Abrir convite</button>
+ </div>
+</section>
+<main class="site" id="site">
+ <nav class="nav"><span class="nav-mark">Y<span style="font-size:.7em">&</span>S</span><a href="#confirmacao">Confirme sua presença</a></nav>
+ <section class="hero">
+  <div class="hero-copy"><span class="kicker">O começo de uma nova estação</span><h1><span>Yasmin</span><span>& Samuel</span></h1><div class="hero-date">20 . 12 . 2028</div><p class="hero-note">Uma celebração do nosso amor</p></div>
+  <div class="photo-placeholder"><span>Foto do casal</span></div>
+ </section>
+ <section class="intro"><span class="section-label">Com carinho, convidamos você</span><h2>Um dia para celebrar tudo o que nos trouxe até aqui.</h2><p>Existem encontros que mudam o rumo da vida. Estamos preparando um dia especial para celebrar o nosso, ao lado das pessoas que fazem parte da nossa história.</p></section>
+ <section class="story">
+  <div class="story-image"><span>Uma foto da nossa história</span></div>
+  <div class="story-copy"><span class="section-label">Nossa história</span><h2>O começo de uma nova estação.</h2><p>Este espaço é para contar um pouquinho da nossa história: como nos conhecemos, os momentos que marcaram o caminho e a alegria de viver esse novo capítulo com vocês.</p></div>
+ </section>
+ <section class="details" id="cerimonia"><span class="section-label">Anote na agenda</span><h2 class="section-heading">O grande dia</h2><div class="details-grid">
+  <article class="detail"><div class="number">01</div><h3>Data</h3><p>20 de dezembro de 2028<br>Quarta-feira</p></article>
+  <article class="detail"><div class="number">02</div><h3>Cerimônia</h3><p>Local e horário serão informados aqui.</p></article>
+  <article class="detail"><div class="number">03</div><h3>Recepção</h3><p>Informações sobre a celebração serão adicionadas em breve.</p></article>
+ </div></section>
+ <section class="schedule"><div><span class="section-label">Celebre com a gente</span><h2 class="section-heading">Programação<br>do dia</h2></div><div class="timeline">
+  <div class="event"><time>— : —</time><div><strong>Boas-vindas</strong><p>Horário a confirmar</p></div></div>
+  <div class="event"><time>— : —</time><div><strong>Cerimônia</strong><p>Horário a confirmar</p></div></div>
+  <div class="event"><time>— : —</time><div><strong>Comemoração</strong><p>Horário a confirmar</p></div></div>
+ </div></section>
+ <section class="dress"><span class="section-label">Para aproveitar cada momento</span><h2 class="section-heading">Dress code</h2><p>Queremos que você se sinta confortável e aproveite esse dia com a gente. Em breve, compartilharemos as orientações de traje.</p></section>
+ <section class="gifts"><span class="section-label">Sua presença é o nosso presente</span><h2 class="section-heading">Lista de presentes</h2><p>Preparamos este espaço para compartilhar, com carinho, as informações sobre a lista de presentes.</p></section>
+ <section class="rsvp" id="confirmacao"><span class="section-label">Esperamos você</span><h2>Você faz parte<br>desse capítulo.</h2><p>Em breve, você poderá confirmar sua presença por aqui.</p><span class="rsvp-note">Confirmação de presença em breve</span></section>
+ <footer><div class="monogram">Y S</div><p>Yasmin & Samuel · 20 de dezembro de 2028</p></footer>
+</main>
+<script>
+const openBtn=document.getElementById('openBtn');
+const opening=document.getElementById('opening');
+const site=document.getElementById('site');
+function openInvite(){
+ opening.classList.add('hide');
+ window.setTimeout(()=>{opening.style.display='none';site.classList.add('visible');},820);
+}
+openBtn.addEventListener('click',openInvite);
+document.querySelector('.envelope').addEventListener('click',openInvite);
+</script>
 </body>
 </html>
